@@ -6,7 +6,6 @@ import type { Project, Section } from "@/lib/projects";
 import { ArrowLeft, Star, Play, Quote, ChevronRight, CheckCircle, Users, TrendingUp, Zap, Code, Layout, Smartphone, Database, Cloud, Cpu, Globe, Shield, Palette, Wrench, Layers, Server, Monitor, Braces, Type } from "lucide-react";
 import DOMPurify from "dompurify";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
-import { HelmetProvider } from "react-helmet-async";
 import { SEO } from "@/components/SEO";
 import { JSONLD } from "@/components/JSONLD";
 import Navbar from "@/components/Navbar";
@@ -228,6 +227,7 @@ const ProjectDetail = () => {
   }
 
   const coverImage = getImageUrl(project.cover_image);
+  const projectUrl = `https://stillworks.in/project/${project.slug || project.id}`;
 
   const renderSection = (section: Section) => {
     switch (section.type) {
@@ -260,6 +260,27 @@ const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title={project.title}
+        description={project.description || `${project.title} — Case study by Stillworks`}
+        image={coverImage || undefined}
+        url={projectUrl}
+        type="article"
+      />
+      <JSONLD
+        type="CreativeWork"
+        data={{
+          name: project.title,
+          description: project.description || `${project.title} — Case study by Stillworks`,
+          url: projectUrl,
+          ...(coverImage ? { image: coverImage } : {}),
+          creator: {
+            "@type": "Organization",
+            name: "Stillworks",
+            url: "https://stillworks.in/",
+          },
+        }}
+      />
       <ScrollProgress />
       <Navbar />
       <main className="pt-16">

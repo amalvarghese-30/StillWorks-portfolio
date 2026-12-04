@@ -26,12 +26,11 @@ export const OrganizationSchema = () => (
         type="Organization"
         data={{
             name: "Stillworks",
-            url: "https://stillworks.in",
-            logo: "https://stillworks.in/logo.png",
+            url: "https://stillworks.in/",
+            logo: "https://stillworks.in/logo-light.svg",
             sameAs: [
-                "https://twitter.com/stillworks",
                 "https://linkedin.com/company/stillworks",
-                "https://github.com/stillworks",
+                "https://instagram.com/stillworks.in",
             ],
             description: "We build automation-powered websites that increase conversions and reduce manual work.",
             address: {

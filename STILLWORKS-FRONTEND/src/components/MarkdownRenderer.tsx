@@ -1,21 +1,14 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, lazy, Suspense } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypeRaw from "rehype-raw";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Maximize2, ExternalLink, AlertTriangle, Lightbulb, Info, CheckCircle2, Zap, ChevronRight } from "lucide-react";
 import type { Components } from "react-markdown";
 import type { ReactNode } from "react";
 
-// ─── Syntax highlight theme tweaked for our design ───
-const codeStyle = {
-  ...oneDark,
-  'code[class*="language-"]': { ...oneDark['code[class*="language-"]'], background: "transparent", fontSize: "0.875rem" },
-  'pre[class*="language-"]': { ...oneDark['pre[class*="language-"]'], background: "transparent", fontSize: "0.875rem" },
-};
+const LazyCodeBlock = lazy(() => import("./CodeBlock"));
 
 // ─── Pre-process custom syntax ───
 // We convert custom blocks to HTML so react-markdown can render them via custom components.
@@ -259,14 +252,18 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
                 Copy
               </button>
             </div>
-            <SyntaxHighlighter
-              style={codeStyle}
-              language={match[1]}
-              PreTag="div"
-              customStyle={{ margin: 0, borderRadius: 0, padding: "1.25rem 1.5rem", background: "hsl(var(--card))" }}
+            <Suspense
+              fallback={
+                <pre className="m-0 p-5 text-sm font-mono overflow-x-auto bg-card text-foreground">
+                  <code>{String(children).replace(/\n$/, "")}</code>
+                </pre>
+              }
             >
-              {String(children).replace(/\n$/, "")}
-            </SyntaxHighlighter>
+              <LazyCodeBlock
+                language={match[1]}
+                code={String(children).replace(/\n$/, "")}
+              />
+            </Suspense>
           </div>
         );
       }

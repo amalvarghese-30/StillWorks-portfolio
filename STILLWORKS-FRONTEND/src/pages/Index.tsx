@@ -29,21 +29,22 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
         <SEO
-          title="Home"
           description="Stillworks builds automation-powered websites that increase conversions and reduce manual work. Web development, marketing automation, and custom digital systems."
         />
         <OrganizationSchema />
         <ServiceSchema />
         <ScrollProgress />
         <Navbar />
-        <Hero />
-        <Marquee />
-        <Portfolio />
-        <About />
-        <Services />
-        <ClientLogos />
-        <Testimonials />
-        <Contact />
+        <main>
+          <Hero />
+          <Marquee />
+          <Portfolio />
+          <About />
+          <Services />
+          <ClientLogos />
+          <Testimonials />
+          <Contact />
+        </main>
         <Footer />
       </div>
   );
