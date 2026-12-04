@@ -67,7 +67,7 @@ export const ServiceSchema = () => (
                         "@type": "Offer",
                         itemOffered: {
                             "@type": "Service",
-                            name: "Web Development",
+                            name: "Web & Software Development",
                         },
                     },
                     {

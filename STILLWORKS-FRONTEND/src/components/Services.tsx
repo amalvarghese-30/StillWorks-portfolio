@@ -9,8 +9,8 @@ const services = [
   },
   {
     number: "02",
-    title: "Web Development",
-    description: "High-performance websites and web applications built with modern technologies.",
+    title: "Web & Software Development",
+    description: "High-performance websites, web applications, and custom software built with modern technologies.",
   },
   {
     number: "03",
