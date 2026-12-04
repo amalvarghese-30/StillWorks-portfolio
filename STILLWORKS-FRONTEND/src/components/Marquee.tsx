@@ -8,6 +8,7 @@ const Marquee = () => {
   const items = [
     "Branding",
     "Web Development",
+    "Software Development",
     "UI/UX Design",
     "Digital Strategy",
     "Automation",
