@@ -10,7 +10,7 @@ contact_bp = Blueprint("contact", __name__)
 
 resend.api_key = os.getenv("RESEND_API_KEY")
 CONTACT_RECEIVER_EMAIL = os.getenv("CONTACT_RECEIVER_EMAIL", "stillworksindia@gmail.com")
-RESEND_FROM_EMAIL = os.getenv("RESEND_FROM_EMAIL", "Stillworks <onboarding@resend.dev>")
+RESEND_FROM_EMAIL = os.getenv("RESEND_FROM_EMAIL", "Stillworks <info@stillworks.in>")
 
 EMAIL_RE = re.compile(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$")
 
