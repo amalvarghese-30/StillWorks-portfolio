@@ -1,5 +1,5 @@
 const API_BASE_URL =
-  process.env.VITE_API_BASE_URL || "https://stillworks-backend.onrender.com";
+  process.env.VITE_API_BASE_URL || "https://stillworks.onrender.com";
 const SITE_URL = "https://stillworks.in";
 
 function escapeXml(str) {

@@ -41,7 +41,7 @@ export const OrganizationSchema = () => (
                 "@type": "ContactPoint",
                 telephone: "+91-9987231107",
                 contactType: "customer service",
-                email: "info@stillworks.in",
+                email: "stillworksindia@gmail.com",
             },
         }}
     />

@@ -4,7 +4,7 @@ import { Project, Category, fallbackProjects, defaultCategories } from "@/lib/pr
 // Configure your Flask API base URL here
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ??
-  "https://stillworks-backend.onrender.com";
+  "https://stillworks.onrender.com";
 
 const cacheConfig: RequestInit = {
   headers: {

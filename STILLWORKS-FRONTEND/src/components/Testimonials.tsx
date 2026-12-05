@@ -4,7 +4,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { Quote, Star, User } from "lucide-react";
 
-const API_URL = import.meta.env.VITE_API_BASE_URL || "https://stillworks-backend.onrender.com";
+const API_URL = import.meta.env.VITE_API_BASE_URL || "https://stillworks.onrender.com";
 
 interface Testimonial {
     id: string;

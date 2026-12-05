@@ -4,7 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { ArrowUpRight, Send, Loader2, CheckCircle, Phone } from "lucide-react";
 import { toast } from "./ui/use-toast";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://stillworks-backend.onrender.com";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://stillworks.onrender.com";
 
 const Contact = () => {
   const ref = useRef(null);
@@ -101,10 +101,10 @@ const Contact = () => {
             >
               {/* EMAIL */}
               <a
-                href="mailto:info@stillworks.in"
+                href="mailto:stillworksindia@gmail.com"
                 className="group flex items-center gap-3 text-xl md:text-2xl font-display text-foreground hover:text-muted-foreground transition-colors duration-300"
               >
-                info@stillworks.in
+                stillworksindia@gmail.com
                 <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
               </a>
 

@@ -33,7 +33,7 @@ interface MediaFile {
     url: string;
 }
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://stillworks-backend.onrender.com";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://stillworks.onrender.com";
 
 function getAuthHeaders() {
     const token = localStorage.getItem("stillworks-admin-token");
