@@ -8,8 +8,9 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { lazy, Suspense } from "react";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 
-// Lazy load components for better initial load
-const Index = lazy(() => import("./pages/Index.tsx"));
+import Index from "./pages/Index.tsx";
+
+// Lazy load secondary/admin routes for faster initial home load
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin.tsx"));

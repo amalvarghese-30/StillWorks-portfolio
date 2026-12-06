@@ -1,5 +1,5 @@
-import logoDark from "@/assets/logo-dark.svg";
-import logoLight from "@/assets/logo-light.svg";
+import logoDark from "@/assets/logo-dark.webp";
+import logoLight from "@/assets/logo-light.webp";
 import { useTheme } from "@/hooks/useTheme";
 
 const Footer = () => {
