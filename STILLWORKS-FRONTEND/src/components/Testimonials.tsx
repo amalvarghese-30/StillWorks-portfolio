@@ -156,7 +156,7 @@ const Testimonials = () => {
                                                 )}
 
                                                 <div>
-                                                    <h4 className="font-semibold text-lg">{item.client_name}</h4>
+                                                    <h3 className="font-semibold text-lg">{item.client_name}</h3>
                                                     <p className="text-sm text-muted-foreground">
                                                         {item.client_role}
                                                         {item.company && `, ${item.company}`}

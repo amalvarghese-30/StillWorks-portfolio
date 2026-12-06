@@ -5,6 +5,14 @@ import { useNavigate } from "react-router-dom";
 import { fetchProjects, fetchCategories, getImageUrl } from "@/lib/api";
 import type { Project } from "@/lib/projects";
 
+// Optimize Cloudinary URLs with automatic format, quality, and width
+const optimizeImageUrl = (url: string): string => {
+  if (url.includes("res.cloudinary.com/") && url.includes("/image/upload/") && !url.includes("/f_auto")) {
+    return url.replace("/image/upload/", "/image/upload/f_auto,q_auto,w_800/");
+  }
+  return url;
+};
+
 // Optimized image component with lazy loading and blur placeholder
 const OptimizedImage = ({
   src,
@@ -15,6 +23,7 @@ const OptimizedImage = ({
   alt: string;
   className: string;
 }) => {
+  const optimizedSrc = useMemo(() => optimizeImageUrl(src), [src]);
   const [loaded, setLoaded] = useState(false);
   const [imgSrc, setImgSrc] = useState("/placeholder.svg");
   const imgRef = useRef<HTMLImageElement>(null);
@@ -22,16 +31,16 @@ const OptimizedImage = ({
   useEffect(() => {
     setLoaded(false);
     const img = new Image();
-    img.src = src;
+    img.src = optimizedSrc;
     img.onload = () => {
-      setImgSrc(src);
+      setImgSrc(optimizedSrc);
       setLoaded(true);
     };
     img.onerror = () => {
       setImgSrc("/placeholder.svg");
       setLoaded(true);
     };
-  }, [src]);
+  }, [optimizedSrc]);
 
   return (
     <div className="relative w-full h-full">

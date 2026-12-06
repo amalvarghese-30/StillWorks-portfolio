@@ -1,0 +1,13 @@
+# Stillworks
+
+> Stillworks is a digital automation and web development agency building conversion-focused websites, custom web applications, and marketing automation systems.
+
+## Key Pages
+
+- [Home](https://stillworks.in/): Agency overview, services, featured portfolio, client testimonials, and contact form.
+- [Sitemap](https://stillworks.in/sitemap.xml): Dynamic XML sitemap listing all published portfolio projects.
+
+## Contact
+
+- Email: stillworksindia@gmail.com
+- Website: https://stillworks.in/

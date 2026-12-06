@@ -51,7 +51,9 @@ const Navbar = () => {
           <img
             src={isDark ? logoDark : logoLight}
             alt="Stillworks logo"
-            className="h-12 w-auto"
+            width={240}
+            height={100}
+            className="h-12 w-[115px] object-contain shrink-0"
           />
         </button>
 
@@ -70,7 +72,7 @@ const Navbar = () => {
         <div className="flex items-center gap-4">
           <button
             onClick={toggle}
-            className="p-2 rounded-full border border-border hover:bg-accent transition-colors duration-300"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-full border border-border hover:bg-accent transition-colors duration-300"
             aria-label="Toggle theme"
           >
             <AnimatePresence mode="wait">
@@ -100,7 +102,7 @@ const Navbar = () => {
 
           <button
             onClick={() => setMenuOpen(true)}
-            className="md:hidden p-2 text-foreground"
+            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-foreground"
             aria-label="Open menu"
           >
             <Menu className="w-5 h-5" />

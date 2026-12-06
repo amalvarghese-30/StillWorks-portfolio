@@ -3,6 +3,15 @@ import App from "./App.tsx";
 import "./index.css";
 import { monitorPerformance, runWhenIdle } from "@/lib/performance";
 
+// Load Google Fonts non-blocking after initial script evaluation
+if (typeof document !== "undefined") {
+  const fontLink = document.createElement("link");
+  fontLink.rel = "stylesheet";
+  fontLink.href =
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap";
+  document.head.appendChild(fontLink);
+}
+
 // Performance monitoring (start early)
 const cleanupPerformance = monitorPerformance();
 

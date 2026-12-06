@@ -14,7 +14,9 @@ const Footer = () => {
           <img
             src={isDark ? logoDark : logoLight}
             alt="Stillworks logo"
-            className="h-12 w-auto"
+            width={240}
+            height={100}
+            className="h-12 w-[115px] object-contain shrink-0"
           />
 
           <p className="text-sm text-muted-foreground font-body">
